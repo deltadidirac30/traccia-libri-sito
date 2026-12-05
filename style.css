@@ -2958,6 +2958,7 @@ main { view-transition-name: page; }
 @media (max-width: 380px) {
     .rating-opt { width: 40px; }
     .rating-star svg { width: 26px; height: 26px; }
+}
 
 /* === IMMAGINE DEL PROFILO (pupazzetti) === */
 .tl-avatar-svg { display: block; border-radius: 50%; }
