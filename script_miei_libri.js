@@ -56,7 +56,7 @@ async function loadMyBooks() {
                 <div class="book-card-text">
                     <div class="book-card-title">${sanitize(book.title)}</div>
                     <div class="book-card-author">${sanitize(book.author)}</div>
-                    ${period ? `<div class="book-card-meta"><span class="period">${sanitize(period)}</span></div>` : ''}
+                    ${period || normRating(book.rating) !== null ? `<div class="book-card-meta">${period ? `<span class="period">${sanitize(period)}</span>` : ''}${ratingStars(book.rating)}</div>` : ''}
                 </div>
             </a>
             <div class="book-card-footer">
@@ -104,6 +104,7 @@ async function editBook(bookId) {
     document.getElementById('edit-quote').value           = book.quote            ?? '';
     document.getElementById('edit-summary').value         = book.summary          ?? '';
     document.getElementById('edit-notes').value           = book.notes            ?? '';
+    setRating('edit-rating', book.rating);
 
     // Visibilità e gruppi
     const visSelect    = document.getElementById('edit-visibility');
@@ -155,6 +156,7 @@ async function editBook(bookId) {
             quote:            document.getElementById('edit-quote').value     || null,
             summary:          document.getElementById('edit-summary').value   || null,
             notes:            document.getElementById('edit-notes').value     || null,
+            rating:           getRating('edit-rating'),
             visibility,
             group_ids: groupIds,
         }).eq('id', bookId);

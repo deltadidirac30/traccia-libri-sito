@@ -153,6 +153,77 @@ function icon(name, size = 16) {
     return `<svg class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] ?? ''}</svg>`;
 }
 
+// -----------------------------------------------------------------------
+// Voto da 0 a 5. null = nessun voto (0 è un voto vero: "non mi è piaciuto")
+// -----------------------------------------------------------------------
+const STAR_PATH = '<path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.3l-5.69 3 1.09-6.33-4.6-4.49 6.36-.92z"/>';
+
+function normRating(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isInteger(n) && n >= 0 && n <= 5 ? n : null;
+}
+
+// Stelline in sola lettura (schede, elenchi). Niente voto = niente stelline.
+function ratingStars(value, { size = 14, withNumber = false } = {}) {
+    const r = normRating(value);
+    if (r === null) return '';
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        stars += `<svg class="star${i <= r ? ' on' : ''}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${STAR_PATH}</svg>`;
+    }
+    return `<span class="rating" role="img" aria-label="Voto ${r} su 5">${stars}${withNumber ? `<span class="rating-num" aria-hidden="true">${r}/5</span>` : ''}</span>`;
+}
+
+// Campo per scegliere il voto nei moduli. Si mette un <div data-rating-field="nome">
+// nel modulo: qui dentro nascono i pulsanti. Si legge con getRating(nome)
+// e si imposta con setRating(nome, valore).
+function mountRatingField(el) {
+    if (!el || el.dataset.ready) return;
+    const name = el.dataset.ratingField;
+    el.dataset.ready = '1';
+    el.classList.add('rating-field');
+    let starsHtml = '';
+    for (let i = 1; i <= 5; i++) {
+        starsHtml += `<label class="rating-opt rating-star"><input type="radio" name="${name}" value="${i}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">${STAR_PATH}</svg><span class="sr-only">${i} su 5</span></label>`;
+    }
+    el.innerHTML = `
+        <span class="rating-legend" id="${name}-legend">Il tuo voto</span>
+        <div class="rating-row">
+            <div class="rating-input" role="radiogroup" aria-labelledby="${name}-legend">
+                <label class="rating-opt rating-zero"><input type="radio" name="${name}" value="0"><span aria-hidden="true">0</span><span class="sr-only">0 su 5</span></label>
+                ${starsHtml}
+            </div>
+            <span class="rating-text" aria-live="polite"></span>
+            <button type="button" class="rating-clear">Togli voto</button>
+        </div>`;
+    const update = () => {
+        const r = getRating(name);
+        el.querySelectorAll('.rating-star').forEach((lab, i) => lab.classList.toggle('on', r !== null && i < r));
+        el.querySelector('.rating-zero').classList.toggle('on', r === 0);
+        el.querySelector('.rating-text').textContent = r === null ? 'Nessun voto' : `${r} su 5`;
+        el.querySelector('.rating-clear').hidden = r === null;
+    };
+    el.addEventListener('change', update);
+    el.querySelector('.rating-clear').addEventListener('click', () => setRating(name, null));
+    el.closest('form')?.addEventListener('reset', () => setTimeout(update));
+    el._update = update;
+    update();
+}
+
+function getRating(name) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? normRating(checked.value) : null;
+}
+
+function setRating(name, value) {
+    const r = normRating(value);
+    document.querySelectorAll(`input[name="${name}"]`).forEach(inp => { inp.checked = r !== null && Number(inp.value) === r; });
+    document.querySelector(`[data-rating-field="${name}"]`)?._update?.();
+}
+
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-rating-field]').forEach(mountRatingField));
+
 // Contenuto del pulsante like (cuore + numero)
 function likeInner(liked, count, countAttr = 'class="like-num"') {
     return `${icon('heart')}<span ${countAttr}>${count}</span><span class="sr-only">${liked ? 'Togli il like' : 'Metti like'}</span>`;

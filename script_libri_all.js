@@ -69,6 +69,7 @@ async function loadGroupBooks() {
                     <div class="book-card-meta">
                         <span>${sanitize(book.added_by)}</span>
                         ${period ? `<span class="period">${sanitize(period)}</span>` : ''}
+                        ${ratingStars(book.rating)}
                     </div>
                 </div>
             </a>
@@ -152,6 +153,7 @@ async function editBook(bookId) {
     document.getElementById('edit-quote').value           = book.quote              ?? '';
     document.getElementById('edit-summary').value         = book.summary            ?? '';
     document.getElementById('edit-notes').value           = book.notes              ?? '';
+    setRating('edit-rating', book.rating);
 
     editSection.style.display = 'block';
     editSection.scrollIntoView({ behavior: 'smooth' });
@@ -171,6 +173,7 @@ async function editBook(bookId) {
             quote:            document.getElementById('edit-quote').value     || null,
             summary:          document.getElementById('edit-summary').value   || null,
             notes:            document.getElementById('edit-notes').value     || null,
+            rating:           getRating('edit-rating'),
         }).eq('id', bookId);
 
         if (updateError) {

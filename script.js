@@ -95,6 +95,7 @@ if (bookForm) {
             quote:            document.getElementById('quote').value.trim()   || null,
             summary:          document.getElementById('summary').value.trim() || null,
             notes:            document.getElementById('notes').value.trim()   || null,
+            rating:           getRating('rating'),
             visibility,
             group_ids:        groupIds,
         });

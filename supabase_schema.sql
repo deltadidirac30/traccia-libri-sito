@@ -647,3 +647,12 @@ USING (public.is_group_member(group_id));
 --     supabase/migrations/008_drop_unused_get_group_members.sql
 --     supabase/migrations/009_private_helper_functions.sql (funzioni RLS nello schema private)
 -- -----------------------------------------------------------------------
+
+-- -----------------------------------------------------------------------
+-- 18. MIGRATION 010 — Voto da 0 a 5 sui libri
+--     supabase/migrations/010_book_rating.sql
+-- -----------------------------------------------------------------------
+ALTER TABLE public.books ADD COLUMN IF NOT EXISTS rating SMALLINT;
+ALTER TABLE public.books DROP CONSTRAINT IF EXISTS books_rating_range;
+ALTER TABLE public.books ADD  CONSTRAINT books_rating_range
+    CHECK (rating IS NULL OR rating BETWEEN 0 AND 5);

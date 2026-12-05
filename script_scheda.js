@@ -152,6 +152,10 @@ async function loadBookDetails() {
                     <dt class="dr-label">Fine lettura</dt>
                     <dd class="dr-value">${sanitize(formatDate(book.end_date) || '—')}</dd>
                 </div>
+                <div class="detail-row">
+                    <dt class="dr-label">Voto</dt>
+                    <dd class="dr-value">${ratingStars(book.rating, { size: 15, withNumber: true }) || '—'}</dd>
+                </div>
             </dl>
         </aside>
 

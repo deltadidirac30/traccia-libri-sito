@@ -262,6 +262,7 @@ async function loadRoom() {
                         <div class="book-card-meta">
                             <span>${sanitize(book.added_by)}</span>
                             ${period ? `<span class="period">${sanitize(period)}</span>` : ''}
+                            ${ratingStars(book.rating)}
                         </div>
                     </div>
                 </a>

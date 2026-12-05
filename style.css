@@ -2872,3 +2872,90 @@ main { view-transition-name: page; }
     .spine.is-pressed { --lift: 1; }
     .spine.is-near   { --lift: .45; }
 }
+
+/* === VOTO DA 0 A 5 === */
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    vertical-align: middle;
+    color: var(--accent-ink);
+}
+.rating .star { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; opacity: .45; }
+.rating .star.on { fill: currentColor; opacity: 1; }
+.rating-num { margin-left: 6px; font-family: var(--mono); font-size: 13px; color: var(--t1); }
+.book-card-meta .rating { align-self: center; }
+
+.rating-field { margin-bottom: 16px; }
+.rating-legend {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t1);
+    margin-bottom: 6px;
+}
+.rating-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.rating-input { display: inline-flex; align-items: center; gap: 2px; }
+.rating-opt {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: var(--r-sm);
+    color: var(--t3);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--t), background-color var(--t), transform var(--t);
+}
+.rating-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.rating-opt:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--accent-ring); }
+.rating-opt:active { transform: scale(.88); }
+.rating-star svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: fill var(--t); }
+.rating-star.on { color: var(--accent-ink); }
+.rating-star.on svg { fill: currentColor; }
+.rating-zero > span[aria-hidden] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+}
+.rating-zero { margin-right: 4px; }
+.rating-zero.on { color: var(--accent-ink); }
+.rating-zero.on > span[aria-hidden] { background: var(--accent-soft); }
+.rating-text { font-size: 14px; color: var(--t2); min-width: 7ch; }
+.rating-clear {
+    background: none;
+    border: none;
+    padding: 8px 4px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--t3);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.rating-clear:hover { color: var(--t1); }
+.rating-clear[hidden] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+    .rating-opt:hover { background: var(--sunken); }
+    /* anteprima: passando sopra la stella N si accendono le stelle fino a N */
+    .rating-input:has(.rating-star:hover) .rating-star { color: var(--accent-ink); }
+    .rating-input:has(.rating-star:hover) .rating-star svg { fill: currentColor; }
+    .rating-input .rating-star:hover ~ .rating-star { color: var(--t3); }
+    .rating-input .rating-star:hover ~ .rating-star svg { fill: none; }
+}
+
+@media (max-width: 380px) {
+    .rating-opt { width: 40px; }
+    .rating-star svg { width: 26px; height: 26px; }
+}
