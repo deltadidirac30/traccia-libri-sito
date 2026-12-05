@@ -21,7 +21,7 @@
     })();
   </script>
   <meta name="color-scheme" content="light dark">
-  <title>La mia Attività — Traccia Libri Lettura</title>
+  <title>La mia attività — Traccia Libri</title>
   <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://hhltbnrbjvxoisaizirj.supabase.co wss://hhltbnrbjvxoisaizirj.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -49,11 +49,11 @@
       <a href="home.html" class="nav-brand">Traccia Libri</a>
       <ul class="nav-links" id="nav-links">
         <li><a href="home.html">Home</a></li>
-        <li><a href="libri.html">Tutti i libri</a></li>
+        <li><a href="libri.html">Esplora</a></li>
         <li><a href="cerca.html">Cerca</a></li>
-        <li><a href="miei_libri.html">I miei libri</a></li>
+        <li><a href="miei_libri.html">I miei</a></li>
         <li><a href="gruppi.html">Gruppi</a></li>
-        <li class="nav-cta-item"><a href="aggiungi_libro.html" class="nav-cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Aggiungi libro</a></li>
+        <li class="nav-cta-item"><a href="aggiungi_libro.html" class="nav-cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Aggiungi</a></li>
         <li id="nav-profile-slot"></li>
       </ul>
     </div>
@@ -62,8 +62,8 @@
   <nav class="tabbar" aria-label="Navigazione principale" style="--i:-1">
     <span class="tab-pill" aria-hidden="true"></span>
     <a href="home.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.25v-5.25h-5.5V20H5a1 1 0 0 1-1-1z"/></svg><span class="tab-label">Home</span></a>
-    <a href="libri.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="tab-fill" x="4" y="4" width="4" height="16" rx="1"/><rect class="tab-fill" x="10" y="6" width="4" height="14" rx="1"/><path class="tab-fill" d="m16.2 6.6 2.9-.8 2.9 13.4-2.9.8z"/></svg><span class="tab-label">Libri</span></a>
-    <a href="aggiungi_libro.html" class="tab tab-add" aria-label="Aggiungi libro"><span class="tab-add-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+    <a href="libri.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="tab-fill" x="4" y="4" width="4" height="16" rx="1"/><rect class="tab-fill" x="10" y="6" width="4" height="14" rx="1"/><path class="tab-fill" d="m16.2 6.6 2.9-.8 2.9 13.4-2.9.8z"/></svg><span class="tab-label">Esplora</span></a>
+    <a href="aggiungi_libro.html" class="tab tab-add" aria-label="Aggiungi libro o film"><span class="tab-add-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
     <a href="miei_libri.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/></svg><span class="tab-label">I miei</span></a>
     <a href="gruppi.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="tab-fill" cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.6-3.3 3-5.2 5.8-5.2s5.2 1.9 5.8 5.2"/><path d="M15.5 5.6a3.1 3.1 0 0 1 0 5.8"/><path d="M17.6 14.6c1.7.7 2.8 2.4 3.2 4.9"/></svg><span class="tab-label">Gruppi</span></a>
   </nav>
@@ -71,7 +71,7 @@
   <main class="page-content">
     <div class="page-header">
       <h1>La mia attività</h1>
-      <p>Le tue letture e le interazioni nei gruppi</p>
+      <p>Le tue letture e le interazioni nei gruppi, su libri e film</p>
     </div>
 
     <section class="reading-stats" id="reading-stats" data-snapshot aria-label="Le tue letture">

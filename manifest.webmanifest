@@ -1,7 +1,7 @@
 {
   "name": "Traccia Libri",
   "short_name": "Traccia Libri",
-  "description": "Il diario di lettura del tuo gruppo: libri, note, citazioni, like e commenti.",
+  "description": "Il diario del tuo gruppo: libri e film, note, voti, like e commenti.",
   "lang": "it",
   "id": "./home.html",
   "start_url": "./home.html",
