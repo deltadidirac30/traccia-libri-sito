@@ -144,6 +144,11 @@ async function loadBookDetails() {
                     <dt class="dr-label">Pagine</dt>
                     <dd class="dr-value">${book.pages ? sanitize(String(book.pages)) : '—'}</dd>
                 </div>
+                ${book.genre ? `
+                <div class="detail-row">
+                    <dt class="dr-label">Genere</dt>
+                    <dd class="dr-value">${sanitize(book.genre)}</dd>
+                </div>` : ''}
                 <div class="detail-row">
                     <dt class="dr-label">Inizio lettura</dt>
                     <dd class="dr-value">${sanitize(formatDate(book.start_date) || '—')}</dd>

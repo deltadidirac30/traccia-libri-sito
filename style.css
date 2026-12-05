@@ -2999,3 +2999,120 @@ main { view-transition-name: page; }
 @media (max-width: 480px) {
     .avatar-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
 }
+
+/* ===================================================================
+   CERCA — filtri per testo, genere e pagine
+=================================================================== */
+.page-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.search-link { gap: 8px; }
+
+.search-back { margin-bottom: 16px; }
+
+.search-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--sh-sm);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+.search-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0 16px;
+}
+.search-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t1);
+    margin-bottom: 8px;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.chip {
+    min-height: 40px;
+    padding: 8px 14px;
+    font: 500 14px/1 var(--sans);
+    color: var(--t2);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--t), border-color var(--t), color var(--t);
+    -webkit-tap-highlight-color: transparent;
+}
+.chip:hover { border-color: var(--field-hover); color: var(--t1); }
+.chip[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+.chip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+
+.search-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--t3);
+}
+.btn-link {
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    font: 500 14px var(--sans);
+    color: var(--accent-ink);
+    cursor: pointer;
+    border-radius: var(--r-xs);
+}
+.btn-link:hover { text-decoration: underline; }
+.btn-link[hidden] { display: none; }
+
+.book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+.book-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 999px;
+}
+.book-tag-plain { color: var(--t2); background: var(--raised); }
+
+@media (max-width: 768px) {
+    .search-panel { padding: 16px; }
+    .search-fields { grid-template-columns: 1fr; }
+    .search-fields input, .search-fields select { margin-bottom: 14px; }
+    /* le fasce di pagine scorrono in orizzontale invece di andare a capo */
+    .chip-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 -16px;
+        padding: 2px 16px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .search-link { width: 100%; justify-content: center; }
+}

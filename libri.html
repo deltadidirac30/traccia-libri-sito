@@ -50,6 +50,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="home.html">Home</a></li>
         <li><a href="libri.html" class="active" aria-current="page"><span class="nav-pill" aria-hidden="true"></span><span class="nav-label">Tutti i libri</span></a></li>
+        <li><a href="cerca.html">Cerca</a></li>
         <li><a href="miei_libri.html">I miei libri</a></li>
         <li><a href="gruppi.html">Gruppi</a></li>
         <li class="nav-cta-item"><a href="aggiungi_libro.html" class="nav-cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Aggiungi libro</a></li>
@@ -68,9 +69,12 @@
   </nav>
 
   <main class="page-content">
-    <div class="page-header">
-      <h1>Tutti i libri</h1>
-      <p>I libri condivisi nei tuoi gruppi di lettura</p>
+    <div class="page-header page-header-row">
+      <div>
+        <h1>Tutti i libri</h1>
+        <p>I libri condivisi nei tuoi gruppi di lettura</p>
+      </div>
+      <a href="cerca.html" class="btn-secondary btn search-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Cerca per genere o pagine</a>
     </div>
 
     <div id="books-list" data-snapshot></div>
@@ -100,6 +104,9 @@
             <input type="number" id="edit-pages" />
           </div>
         </div>
+
+        <label for="edit-genre">Genere</label>
+        <select id="edit-genre"><option value="">Nessun genere</option></select>
 
         <div class="form-row">
           <div>

@@ -656,3 +656,12 @@ ALTER TABLE public.books ADD COLUMN IF NOT EXISTS rating SMALLINT;
 ALTER TABLE public.books DROP CONSTRAINT IF EXISTS books_rating_range;
 ALTER TABLE public.books ADD  CONSTRAINT books_rating_range
     CHECK (rating IS NULL OR rating BETWEEN 0 AND 5);
+
+-- -----------------------------------------------------------------------
+-- 18. MIGRATION 010 — Genere del libro (pagina "Cerca")
+--     supabase/migrations/010_book_genre.sql
+-- -----------------------------------------------------------------------
+ALTER TABLE public.books ADD COLUMN IF NOT EXISTS genre TEXT;
+ALTER TABLE public.books DROP CONSTRAINT IF EXISTS books_genre_length;
+ALTER TABLE public.books ADD CONSTRAINT books_genre_length
+    CHECK (genre IS NULL OR char_length(genre) BETWEEN 1 AND 60);

@@ -10,12 +10,12 @@ const VERSION = 'tl-v8';
 const PAGES = [
     './', './index.html', './login.html', './reset_password.html', './home.html', './libri.html',
     './miei_libri.html', './aggiungi_libro.html', './gruppi.html', './stanza_gruppo.html',
-    './scheda.html', './attivita.html', './profilo.html',
+    './scheda.html', './attivita.html', './profilo.html', './cerca.html',
 ];
 const FILES = [
     './style.css', './avatars.js', './supabaseClient.js', './ui.js', './pwa.js', './charts.js',
     './script.js', './script_libri_all.js', './script_miei_libri.js', './script_gruppi.js',
-    './script_stanza_gruppo.js', './script_scheda.js', './script_attivita.js', './script_profilo.js',
+    './script_stanza_gruppo.js', './script_scheda.js', './script_cerca.js', './script_attivita.js', './script_profilo.js',
     './script_login.js', './script_reset_password.js',
     './vendor/supabase.js', './vendor/motion.js',
     './fonts/instrument-sans-var.woff2', './fonts/newsreader-var.woff2', './fonts/newsreader-italic.woff2',

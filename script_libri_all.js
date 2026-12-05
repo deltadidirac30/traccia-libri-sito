@@ -148,6 +148,7 @@ async function editBook(bookId) {
     document.getElementById('edit-author').value          = book.author             ?? '';
     document.getElementById('edit-publicationDate').value = book.publication_date   ?? '';
     document.getElementById('edit-pages').value           = book.pages              ?? '';
+    fillGenreSelect(document.getElementById('edit-genre'), book.genre ?? '', 'Nessun genere');
     document.getElementById('edit-startDate').value       = book.start_date         ?? '';
     document.getElementById('edit-endDate').value         = book.end_date           ?? '';
     document.getElementById('edit-quote').value           = book.quote              ?? '';
@@ -168,6 +169,7 @@ async function editBook(bookId) {
             author:           document.getElementById('edit-author').value,
             publication_date: document.getElementById('edit-publicationDate').value || null,
             pages:            pagesVal ? Number(pagesVal) : null,
+            genre:            document.getElementById('edit-genre').value || null,
             start_date:       document.getElementById('edit-startDate').value || null,
             end_date:         document.getElementById('edit-endDate').value   || null,
             quote:            document.getElementById('edit-quote').value     || null,

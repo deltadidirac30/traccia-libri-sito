@@ -18,6 +18,7 @@ let userGroups   = [];
     userNickname = profile?.nickname ?? currentUser.email;
 
     initNavbar();   // in parallelo con i dati della pagina
+    fillGenreSelect(document.getElementById('genre'));
     // Popola il dropdown dei gruppi
     await caricaGruppi();
 })();
@@ -90,6 +91,7 @@ if (bookForm) {
             author:           document.getElementById('author').value.trim(),
             publication_date: document.getElementById('publicationDate').value || null,
             pages:            pagesVal ? Number(pagesVal) : null,
+            genre:            document.getElementById('genre').value || null,
             start_date:       document.getElementById('startDate').value || null,
             end_date:         document.getElementById('endDate').value || null,
             quote:            document.getElementById('quote').value.trim()   || null,

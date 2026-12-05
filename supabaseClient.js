@@ -268,6 +268,28 @@ function readingPeriod(start, end) {
 }
 
 // -----------------------------------------------------------------------
+// Generi letterari: lista fissa (si sceglie da un menu, non si scrive a mano)
+// -----------------------------------------------------------------------
+const GENRES = [
+    'Narrativa contemporanea', 'Classici', 'Giallo e thriller', 'Fantasy', 'Fantascienza',
+    'Horror', 'Romanzo rosa', 'Romanzo storico', 'Avventura', 'Racconti', 'Poesia', 'Teatro',
+    'Fumetti e graphic novel', 'Biografie e memorie', 'Storia', 'Filosofia',
+    'Scienza e divulgazione', 'Psicologia e crescita personale', 'Attualità e politica', 'Viaggi',
+    'Altro',
+];
+
+// Riempie un <select> con i generi; la prima voce è "nessun genere"
+function fillGenreSelect(select, selected = '', emptyLabel = 'Scegli un genere') {
+    if (!select) return;
+    select.innerHTML = `<option value="">${sanitize(emptyLabel)}</option>` +
+        GENRES.map(g => `<option value="${sanitize(g)}"${g === selected ? ' selected' : ''}>${sanitize(g)}</option>`).join('');
+    // un genere salvato che non è più in lista resta visibile
+    if (selected && !GENRES.includes(selected)) {
+        select.insertAdjacentHTML('beforeend', `<option value="${sanitize(selected)}" selected>${sanitize(selected)}</option>`);
+    }
+}
+
+// -----------------------------------------------------------------------
 // Dorso/copertina tipografica: un colore da tela di rilegatura, stabile per titolo
 // -----------------------------------------------------------------------
 const CLOTHS = ['#8c3f2a', '#2f5446', '#2b3b57', '#9a6f26', '#5a3650', '#44535e', '#62622f', '#7a2e33'];
