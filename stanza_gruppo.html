@@ -76,8 +76,10 @@
     <div id="group-header" data-snapshot>
       <div class="skeleton" role="status" aria-label="Caricamento"><div class="skel skel-head"></div><div class="skel skel-shelf"></div></div>
     </div>
+    <div id="kind-switch-slot" class="kind-switch-slot kind-switch-room"></div>
     <section class="shelf-section" id="room-shelf" data-snapshot hidden></section>
     <div id="books-container" data-snapshot class="room-books"></div>
+    <div id="films-container" class="room-films films-list" data-snapshot hidden></div>
     <div id="members-container" data-snapshot class="room-members"></div>
   </main>
 
@@ -88,6 +90,8 @@
   <script>
   </script>
   <script src="script_stanza_gruppo.js" defer></script>
+  <script src="film.js" defer></script>
+  <script src="script_stanza_film.js" defer></script>
   <script>
     // Navigazione veloce: mostra subito la copia salvata di questa pagina (se c'è)
     (function () {

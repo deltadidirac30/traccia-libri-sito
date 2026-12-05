@@ -6,17 +6,20 @@
 // 2. Riceve e mostra le notifiche push.
 // I dati (Supabase) non passano mai dalla cache.
 // =====================================================================
-const VERSION = 'tl-v9';
+const VERSION = 'tl-v10';
 const PAGES = [
     './', './index.html', './login.html', './reset_password.html', './home.html', './libri.html',
     './miei_libri.html', './aggiungi_libro.html', './gruppi.html', './stanza_gruppo.html',
     './scheda.html', './attivita.html', './profilo.html', './cerca.html',
+    './film.html', './miei_film.html', './aggiungi_film.html', './scheda_film.html',
 ];
 const FILES = [
     './style.css', './avatars.js', './supabaseClient.js', './ui.js', './pwa.js', './charts.js',
     './script.js', './script_libri_all.js', './script_miei_libri.js', './script_gruppi.js',
     './script_stanza_gruppo.js', './script_scheda.js', './script_cerca.js', './script_attivita.js', './script_profilo.js',
     './script_login.js', './script_reset_password.js',
+    './film.js', './script_film_all.js', './script_miei_film.js', './script_aggiungi_film.js',
+    './script_scheda_film.js', './script_stanza_film.js',
     './vendor/supabase.js', './vendor/motion.js',
     './fonts/instrument-sans-var.woff2', './fonts/newsreader-var.woff2', './fonts/newsreader-italic.woff2',
     './fonts/ibm-plex-mono-400.woff2', './fonts/ibm-plex-mono-500.woff2',

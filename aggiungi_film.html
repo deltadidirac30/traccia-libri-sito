@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script>
+    // Tema: scelta salvata, altrimenti quello del sistema (prima del disegno, niente lampi)
+    (function () {
+      try {
+        var t = localStorage.getItem('tl-theme');
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        // pagina già vista in questa sessione: niente animazioni d'ingresso
+        if (sessionStorage.getItem('tl:seen:' + location.pathname.split('/').pop())) document.documentElement.classList.add('tl-seen');
+        // direzione del cambio pagina (la pagina entra da destra o da sinistra)
+        var d = sessionStorage.getItem('tl:dir'); sessionStorage.removeItem('tl:dir');
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (d === 'back' || (!d && nav && nav.type === 'back_forward')) document.documentElement.classList.add('vt-back');
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <title>Aggiungi film — Traccia Libri</title>
+  <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://hhltbnrbjvxoisaizirj.supabase.co wss://hhltbnrbjvxoisaizirj.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f8f6f2">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Traccia Libri">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css" />
+  <script src="vendor/supabase.js" defer></script>
+  <script src="avatars.js" defer></script>
+  <script src="supabaseClient.js" defer></script>
+  <script src="vendor/motion.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="home.html" class="nav-brand">Traccia Libri</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="libri.html">Tutti i libri</a></li>
+        <li><a href="cerca.html">Cerca</a></li>
+        <li><a href="miei_libri.html">I miei libri</a></li>
+        <li><a href="gruppi.html">Gruppi</a></li>
+        <li class="nav-cta-item"><a href="aggiungi_libro.html" class="nav-cta active" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Aggiungi libro</a></li>
+        <li id="nav-profile-slot"></li>
+      </ul>
+    </div>
+  </header>
+  <!-- Barra in basso (solo telefono): la pillola scivola sulla voce toccata -->
+  <nav class="tabbar" aria-label="Navigazione principale" style="--i:-1">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <a href="home.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.25v-5.25h-5.5V20H5a1 1 0 0 1-1-1z"/></svg><span class="tab-label">Home</span></a>
+    <a href="libri.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="tab-fill" x="4" y="4" width="4" height="16" rx="1"/><rect class="tab-fill" x="10" y="6" width="4" height="14" rx="1"/><path class="tab-fill" d="m16.2 6.6 2.9-.8 2.9 13.4-2.9.8z"/></svg><span class="tab-label">Libri</span></a>
+    <a href="aggiungi_libro.html" class="tab tab-add active" aria-current="page" aria-label="Aggiungi libro"><span class="tab-add-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+    <a href="miei_libri.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tab-fill" d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/></svg><span class="tab-label">I miei</span></a>
+    <a href="gruppi.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="tab-fill" cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.6-3.3 3-5.2 5.8-5.2s5.2 1.9 5.8 5.2"/><path d="M15.5 5.6a3.1 3.1 0 0 1 0 5.8"/><path d="M17.6 14.6c1.7.7 2.8 2.4 3.2 4.9"/></svg><span class="tab-label">Gruppi</span></a>
+  </nav>
+
+  <main class="page-content-narrow">
+    <div id="kind-switch-slot" class="kind-switch-slot"></div>
+    <div class="page-header">
+      <h1 id="form-title">Aggiungi un film</h1>
+      <p id="form-subtitle">Compila la scheda del film. Serve solo il titolo.</p>
+    </div>
+
+    <div class="card">
+      <form id="film-form">
+
+        <label for="title">Titolo</label>
+        <input type="text" id="title" placeholder="Inserisci il titolo" maxlength="300" required />
+
+        <label for="director">Regista</label>
+        <input type="text" id="director" placeholder="Chi l'ha diretto" maxlength="300" />
+
+        <div class="form-row">
+          <div>
+            <label for="releaseYear">Anno di uscita</label>
+            <input type="number" id="releaseYear" placeholder="es. 1962" min="1880" max="2100" step="1" />
+          </div>
+          <div>
+            <label for="durationMin">Durata in minuti</label>
+            <input type="number" id="durationMin" placeholder="es. 105" min="1" max="1500" step="1" />
+          </div>
+        </div>
+
+        <label for="genre">Genere</label>
+        <select id="genre"></select>
+
+        <span class="form-section-label">La tua visione</span>
+
+        <div class="form-row">
+          <div>
+            <label for="watchedOn">Quando l'hai visto</label>
+            <input type="date" id="watchedOn" />
+          </div>
+          <div>
+            <label for="watchedWhere">Dove l'hai visto</label>
+            <select id="watchedWhere"></select>
+          </div>
+        </div>
+
+        <label id="rating-label">Il tuo voto</label>
+        <div id="rating-slot" aria-labelledby="rating-label"></div>
+
+        <span class="form-section-label">Note personali</span>
+
+        <label for="quote">Battuta o scena preferita</label>
+        <input type="text" id="quote" placeholder="Quella che ti è rimasta in testa" maxlength="2000" />
+
+        <label for="summary">Il film in una frase</label>
+        <input type="text" id="summary" placeholder="Riassumi il film in una frase" maxlength="1000" />
+
+        <label for="notes">Note</label>
+        <textarea id="notes" rows="4" placeholder="Attori, momenti memorabili, impressioni" maxlength="10000"></textarea>
+
+        <span class="form-section-label">Condivisione</span>
+
+        <label for="visibility">Chi può vedere questo film?</label>
+        <select id="visibility">
+          <option value="private">Privato — solo tu</option>
+          <option value="group">Condividi nel gruppo</option>
+        </select>
+
+        <div id="group-select-wrapper" hidden>
+          <label>Seleziona i gruppi</label>
+          <div id="group-checkboxes"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="save-btn">Salva film</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Traccia Libri</p>
+  </footer>
+
+  <script src="film.js" defer></script>
+  <script src="script_aggiungi_film.js" defer></script>
+  <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[href^='login'], [href^='index'], [href^='reset_password'], [data-no-prerender]" } }
+        ]},
+        "eagerness": "moderate"
+      }]
+    }
+  </script>
+</body>
+</html>

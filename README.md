@@ -21,6 +21,11 @@ No algorithms. No ads. Just your books and your people.
 - Set each book as **private** (only you) or **shared** with a group
 - Edit or delete your entries at any time, including changing visibility after the fact
 
+### 🎬 Films
+- Alongside books, log the films you watch: title, director, year, running time, genre (fixed list), when and where you watched it, a 0–5 rating, a favourite line or scene, a one-sentence summary and notes
+- Same sharing rules as books: private, or shared with one or more groups; likes, comments and notifications work the same way
+- A **Libri / Film** switch at the top of *Tutti i libri*, *I miei libri*, *Aggiungi libro* and each Group Room
+
 ### 👥 Reading Groups
 - Create a group and invite friends with a shareable **invite code**
 - Each group has a dedicated **Group Room** — a shared feed of all books the members have logged
@@ -83,6 +88,10 @@ No algorithms. No ads. Just your books and your people.
 | `scheda.html` | Book detail with full social section |
 | `profilo.html` | Change nickname, email, password |
 | `attivita.html` | Activity stats and recent interactions |
+| `film.html` | All films shared in your groups |
+| `miei_film.html` | Your films — edit, delete |
+| `aggiungi_film.html` | Add a film (or edit it with `?id=`) |
+| `scheda_film.html` | Film detail with likes and comments |
 
 ---
 

@@ -86,36 +86,41 @@ Deno.serve(async (req) => {
 
     const { data: n } = await supabase
         .from('notifications')
-        .select('id, user_id, type, book_id, read_at, actor:profiles!notifications_actor_id_fkey(nickname), book:books(title, owner_id), group:groups(name)')
+        .select('id, user_id, type, book_id, film_id, read_at, actor:profiles!notifications_actor_id_fkey(nickname), book:books(title, owner_id), film:films(title, owner_id), group:groups(name)')
         .eq('id', notification_id)
         .maybeSingle();
     if (!n) return json({ skipped: 'notifica non trovata' });
 
     const actor = (n as any).actor?.nickname ?? 'Qualcuno';
-    const book = (n as any).book;
+    const isFilm = String(n.type).startsWith('film');
+    const item = isFilm ? (n as any).film : (n as any).book;
     const group = (n as any).group?.name;
-    if (!book) return json({ skipped: 'libro non trovato' });
+    if (!item) return json({ skipped: isFilm ? 'film non trovato' : 'libro non trovato' });
 
+    const what = isFilm ? `il film ${quoted(item.title)}` : quoted(item.title);
     let title = 'Traccia Libri';
     let body = '';
-    if (n.type === 'book') {
-        title = group ? `Nuovo libro in ${group}` : 'Nuovo libro nel gruppo';
-        body = `${actor} ha aggiunto ${quoted(book.title)}`;
-    } else if (n.type === 'like') {
+    if (n.type === 'book' || n.type === 'film') {
+        const kind = isFilm ? 'film' : 'libro';
+        title = group ? `Nuovo ${kind} in ${group}` : `Nuovo ${kind} nel gruppo`;
+        body = `${actor} ha aggiunto ${what}`;
+    } else if (n.type === 'like' || n.type === 'film_like') {
         title = 'Nuovo like';
-        body = `A ${actor} piace ${quoted(book.title)}`;
-    } else if (n.type === 'comment') {
+        body = `A ${actor} piace ${what}`;
+    } else if (n.type === 'comment' || n.type === 'film_comment') {
         title = 'Nuovo commento';
-        body = book.owner_id === n.user_id
-            ? `${actor} ha commentato ${quoted(book.title)}`
-            : `${actor} ha commentato anche ${quoted(book.title)}`;
+        body = item.owner_id === n.user_id
+            ? `${actor} ha commentato ${what}`
+            : `${actor} ha commentato anche ${what}`;
     }
 
+    const isComment = n.type === 'comment' || n.type === 'film_comment';
+    const itemId = isFilm ? (n as any).film_id : n.book_id;
     const payload = JSON.stringify({
         title,
         body,
-        tag: `${n.type}-${n.book_id}`,
-        url: `${SITE_URL}/scheda.html?id=${n.book_id}${n.type === 'comment' ? '#commenti' : ''}`,
+        tag: `${n.type}-${itemId}`,
+        url: `${SITE_URL}/${isFilm ? 'scheda_film' : 'scheda'}.html?id=${itemId}${isComment ? '#commenti' : ''}`,
     });
 
     const { data: subs } = await supabase

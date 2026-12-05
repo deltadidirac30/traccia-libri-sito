@@ -568,6 +568,12 @@ function timeAgo(value) {
 
 function notifText(n, uid) {
     const who   = `<strong>${sanitize(n.actor?.nickname ?? 'Qualcuno')}</strong>`;
+    if (n.type?.startsWith('film')) {
+        const film = `il film «${sanitize(n.film?.title ?? '')}»`;
+        if (n.type === 'film') return `${who} ha aggiunto ${film}${n.group?.name ? ` in ${sanitize(n.group.name)}` : ''}`;
+        if (n.type === 'film_like') return `A ${who} piace ${film}`;
+        return n.film?.owner_id === uid ? `${who} ha commentato ${film}` : `${who} ha commentato anche ${film}`;
+    }
     const title = `«${sanitize(n.book?.title ?? 'un libro')}»`;
     if (n.type === 'book') {
         return `${who} ha aggiunto ${title}${n.group?.name ? ` in ${sanitize(n.group.name)}` : ''}`;
@@ -586,23 +592,23 @@ async function openNotifPanel(uid) {
     document.getElementById('notif-btn').setAttribute('aria-expanded', 'true');
     list.innerHTML = '<p class="notif-empty">Caricamento…</p>';
 
-    const { data: items } = await db
-        .from('notifications')
-        .select('id, type, read_at, created_at, book_id, actor:profiles!notifications_actor_id_fkey(nickname, avatar), book:books(title, owner_id), group:groups(name)')
-        .eq('user_id', uid)
-        .order('created_at', { ascending: false })
-        .limit(20);
+    const NOTIF_BASE = 'id, type, read_at, created_at, book_id, actor:profiles!notifications_actor_id_fkey(nickname, avatar), book:books(title, owner_id), group:groups(name)';
+    const loadNotifs = (cols) => db.from('notifications').select(cols)
+        .eq('user_id', uid).order('created_at', { ascending: false }).limit(20);
+    let { data: items, error: notifErr } = await loadNotifs(NOTIF_BASE + ', film_id, film:films(title, owner_id)');
+    // database ancora senza i film: si mostrano solo quelle dei libri
+    if (notifErr) ({ data: items } = await loadNotifs(NOTIF_BASE));
 
-    const visible = (items ?? []).filter(n => n.book);
+    const visible = (items ?? []).filter(n => n.book || n.film);
     if (!visible.length) {
         list.innerHTML = `
             <div class="notif-empty">
                 <span class="empty-icon">${icon('bell', 20)}</span>
-                <p>Nessuna notifica per ora. Ti avvisiamo qui quando il tuo gruppo aggiunge un libro, mette like o commenta.</p>
+                <p>Nessuna notifica per ora. Ti avvisiamo qui quando il tuo gruppo aggiunge un libro o un film, mette like o commenta.</p>
             </div>`;
     } else {
         list.innerHTML = visible.map(n => `
-            <a href="scheda.html?id=${n.book_id}${n.type === 'comment' ? '#commenti' : ''}" class="notif-item ${n.read_at ? '' : 'unread'}">
+            <a href="${n.film ? `scheda_film.html?id=${n.film_id}` : `scheda.html?id=${n.book_id}`}${n.type === 'comment' || n.type === 'film_comment' ? '#commenti' : ''}" class="notif-item ${n.read_at ? '' : 'unread'}">
                 <span class="avatar" aria-hidden="true">${avatarHtml(n.actor?.avatar, n.actor?.nickname, 32)}</span>
                 <span class="notif-text">${notifText(n, uid)}</span>
                 <span class="notif-time">${timeAgo(n.created_at)}</span>
