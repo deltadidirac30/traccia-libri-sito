@@ -36,6 +36,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="style.css" />
   <script src="vendor/supabase.js" defer></script>
+  <script src="avatars.js" defer></script>
   <script src="supabaseClient.js" defer></script>
   <script src="vendor/motion.js" defer></script>
   <script src="ui.js" defer></script>
@@ -69,7 +70,20 @@
   <main class="page-content-narrow">
     <div class="page-header">
       <h1>Il tuo profilo</h1>
-      <p>Nickname, email, password e notifiche</p>
+      <p>Immagine, nickname, email, password e notifiche</p>
+    </div>
+
+    <!-- Immagine profilo -->
+    <div class="card" id="avatar-card">
+      <div class="edit-card-header"><h2>Immagine del profilo</h2><p>Scegli il pupazzetto che ti rappresenta nei gruppi</p></div>
+      <div class="avatar-current">
+        <span class="avatar-current-pic" id="avatar-current-pic" aria-hidden="true"></span>
+        <div>
+          <div class="avatar-current-name" id="avatar-current-name">Nessun pupazzetto</div>
+          <button type="button" class="avatar-clear" id="avatar-clear" hidden>Togli il pupazzetto</button>
+        </div>
+      </div>
+      <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="Pupazzetti"></div>
     </div>
 
     <!-- Nickname -->

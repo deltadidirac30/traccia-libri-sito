@@ -21,6 +21,9 @@ document.getElementById('nickname-form').addEventListener('submit', async (e) =>
         showToast('Errore: ' + error.message, 'error');
     } else {
         showToast('Nickname aggiornato', 'success');
+        myNickname = newNick;
+        setMyProfileCache(currentUser.id, { nickname: newNick });
+        renderAvatarCurrent();
         document.getElementById('new-nickname').value = '';
     }
 
@@ -125,6 +128,74 @@ document.getElementById('delete-account-btn').addEventListener('click', () => {
     );
 });
 
+// --- Immagine del profilo (pupazzetto) ---
+let myAvatar = null;
+let myNickname = '';
+
+function renderAvatarCurrent() {
+    const pic  = document.getElementById('avatar-current-pic');
+    const name = document.getElementById('avatar-current-name');
+    pic.innerHTML = avatarHtml(myAvatar, myNickname || currentUser?.email, 64);
+    pic.classList.toggle('is-initial', !myAvatar);
+    name.textContent = myAvatar ? TLAvatars.name(myAvatar) : 'Nessun pupazzetto';
+    document.getElementById('avatar-clear').hidden = !myAvatar;
+    document.querySelectorAll('.avatar-option').forEach(b => {
+        const on = b.dataset.avatar === myAvatar;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.tabIndex = on || (!myAvatar && b === document.querySelector('.avatar-option')) ? 0 : -1;
+    });
+    // aggiorna anche il cerchietto in alto
+    const nav = document.getElementById('profile-initial');
+    if (nav) nav.innerHTML = avatarHtml(myAvatar, myNickname || currentUser?.email, 36);
+}
+
+function renderAvatarPicker() {
+    const picker = document.getElementById('avatar-picker');
+    picker.innerHTML = TLAvatars.groups.map(g => `
+        <div class="avatar-group">
+            <h3 class="avatar-group-title">${g}</h3>
+            <div class="avatar-grid">
+                ${TLAvatars.list.filter(a => a.group === g).map(a => `
+                    <button type="button" class="avatar-option" role="radio" aria-checked="false"
+                            data-avatar="${a.id}" aria-label="${a.name}" title="${a.name}">
+                        ${TLAvatars.svg(a.id, 52)}
+                    </button>`).join('')}
+            </div>
+        </div>`).join('');
+}
+
+async function saveAvatar(id) {
+    if (id === myAvatar) return;
+    const prev = myAvatar;
+    myAvatar = id;              // si vede subito, poi si salva
+    renderAvatarCurrent();
+    const { error } = await db.from('profiles').update({ avatar: id }).eq('id', currentUser.id);
+    if (error) {
+        myAvatar = prev;
+        renderAvatarCurrent();
+        showToast('Non sono riuscito a salvare il pupazzetto, riprova', 'error');
+        return;
+    }
+    setMyProfileCache(currentUser.id, { avatar: id });
+    showToast(id ? `Ora sei: ${TLAvatars.name(id)}` : 'Pupazzetto tolto', 'success');
+}
+
+document.getElementById('avatar-picker').addEventListener('click', (e) => {
+    const btn = e.target.closest('.avatar-option');
+    if (btn) saveAvatar(btn.dataset.avatar);
+});
+// frecce della tastiera per muoversi tra i pupazzetti
+document.getElementById('avatar-picker').addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    const all = [...document.querySelectorAll('.avatar-option')];
+    const i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+    all[(i + step + all.length) % all.length].focus();
+});
+document.getElementById('avatar-clear').addEventListener('click', () => saveAvatar(null));
+
 // --- Inizializzazione ---
 (async () => {
     currentUser = await requireAuth();
@@ -134,15 +205,22 @@ document.getElementById('delete-account-btn').addEventListener('click', () => {
     // Precompila email attuale
     document.getElementById('current-email').value = currentUser.email;
 
-    // Carica nickname attuale
+    // Pupazzetti: si disegnano subito, la scelta attuale arriva col profilo
+    renderAvatarPicker();
+    renderAvatarCurrent();
+
+    // Carica nickname e pupazzetto attuali
     const { data: profile } = await db
         .from('profiles')
-        .select('nickname')
+        .select('nickname, avatar')
         .eq('id', currentUser.id)
         .single();
     if (profile?.nickname) {
         document.getElementById('new-nickname').placeholder = profile.nickname;
     }
+    myNickname = profile?.nickname ?? '';
+    myAvatar   = TLAvatars.has(profile?.avatar) ? profile.avatar : null;
+    renderAvatarCurrent();
 
     // App installabile e notifiche (pwa.js è caricato in defer)
     const renderApp = () => window.TLPush?.renderSettings(document.getElementById('app-settings'));

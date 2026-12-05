@@ -160,7 +160,7 @@ async function loadRoom() {
         db.from('groups').select('*').eq('id', groupId).single(),
         db.from('books').select('*').contains('group_ids', [groupId]).eq('visibility', 'group').order('created_at', { ascending: false }),
         db.from('group_members')
-            .select('user_id, role, joined_at, profiles(nickname)')
+            .select('user_id, role, joined_at, profiles(nickname, avatar)')
             .eq('group_id', groupId)
             .order('role', { ascending: false })
             .order('joined_at', { ascending: true }),
@@ -348,7 +348,7 @@ async function loadRoom() {
         <ul class="room-member-list">
             ${members.map(m => `
                 <li class="room-member-item">
-                    <span class="avatar" aria-hidden="true">${sanitize((m.profiles?.nickname ?? '?').charAt(0).toUpperCase())}</span>
+                    <span class="avatar" aria-hidden="true">${avatarHtml(m.profiles?.avatar, m.profiles?.nickname, 32)}</span>
                     <span class="room-member-nick">${sanitize(m.profiles?.nickname ?? '?')}${m.user_id === currentUser.id ? ' <span class="room-member-you">(tu)</span>' : ''}</span>
                     <span class="room-member-role ${m.role === 'admin' ? 'role-admin' : 'role-member'}">
                         ${m.role === 'admin' ? 'Admin' : 'Membro'}

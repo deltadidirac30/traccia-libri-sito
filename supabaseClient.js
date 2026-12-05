@@ -87,9 +87,20 @@ function showLoading(el, kind = 'cards', n = 6) {
 async function getMyProfile(uid) {
     const key = 'tl:profile:' + uid;
     const cached = ssGet(key);
-    const fresh = db.from('profiles').select('nickname').eq('id', uid).single()
+    const fresh = db.from('profiles').select('nickname, avatar').eq('id', uid).single()
         .then(({ data }) => { if (data) ssSet(key, data); return data; });
     return cached ?? await fresh;
+}
+function setMyProfileCache(uid, patch) {
+    const key = 'tl:profile:' + uid;
+    ssSet(key, { ...(ssGet(key) ?? {}), ...patch });
+}
+
+// Cerchietto della persona: il pupazzetto scelto, altrimenti l'iniziale del nickname
+function avatarHtml(avatar, nickname, size = 32) {
+    const art = avatar && window.TLAvatars?.svg(avatar, size);
+    if (art) return art;
+    return sanitize(((nickname ?? '?').trim().charAt(0) || '?').toUpperCase());
 }
 
 // -----------------------------------------------------------------------
@@ -419,7 +430,6 @@ async function initNavbar() {
 
     const profile = await getMyProfile(session.user.id);
 
-    const initial = ((profile?.nickname ?? session.user.email ?? '?')[0]).toUpperCase();
 
     // Voci profilo nel menu mobile
     slot.innerHTML = `
@@ -451,7 +461,7 @@ async function initNavbar() {
         </div>
         <div class="profile-menu" id="profile-menu">
             <button class="profile-btn" id="profile-btn" aria-label="Menu profilo" aria-haspopup="true">
-                <span class="profile-initial">${sanitize(initial)}</span>
+                <span class="profile-initial" id="profile-initial">${avatarHtml(profile?.avatar, profile?.nickname ?? session.user.email, 36)}</span>
             </button>
             <div class="profile-dropdown" id="profile-dropdown">
                 <a href="profilo.html"   class="profile-dd-item">Profilo</a>
@@ -556,7 +566,7 @@ async function openNotifPanel(uid) {
 
     const { data: items } = await db
         .from('notifications')
-        .select('id, type, read_at, created_at, book_id, actor:profiles!notifications_actor_id_fkey(nickname), book:books(title, owner_id), group:groups(name)')
+        .select('id, type, read_at, created_at, book_id, actor:profiles!notifications_actor_id_fkey(nickname, avatar), book:books(title, owner_id), group:groups(name)')
         .eq('user_id', uid)
         .order('created_at', { ascending: false })
         .limit(20);
@@ -571,7 +581,7 @@ async function openNotifPanel(uid) {
     } else {
         list.innerHTML = visible.map(n => `
             <a href="scheda.html?id=${n.book_id}${n.type === 'comment' ? '#commenti' : ''}" class="notif-item ${n.read_at ? '' : 'unread'}">
-                <span class="avatar" aria-hidden="true">${sanitize((n.actor?.nickname ?? '?').charAt(0).toUpperCase())}</span>
+                <span class="avatar" aria-hidden="true">${avatarHtml(n.actor?.avatar, n.actor?.nickname, 32)}</span>
                 <span class="notif-text">${notifText(n, uid)}</span>
                 <span class="notif-time">${timeAgo(n.created_at)}</span>
             </a>`).join('');

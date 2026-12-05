@@ -33,6 +33,7 @@ No algorithms. No ads. Just your books and your people.
 - Comments appear inline in the Group Room and on each book's detail page
 
 ### 👤 Profile & Activity
+- Pick a **profile picture** from 50 illustrated figures (animals, jobs, vehicles, things); friends see it in the navbar, group members list and notifications
 - Change your nickname, email address, or password from your profile page
 - **Activity page** shows your stats at a glance (books logged, groups, likes given, comments written) and lists the last 5 interactions — sent and received — for both likes and comments
 

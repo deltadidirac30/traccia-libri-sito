@@ -6,14 +6,14 @@
 // 2. Riceve e mostra le notifiche push.
 // I dati (Supabase) non passano mai dalla cache.
 // =====================================================================
-const VERSION = 'tl-v7';
+const VERSION = 'tl-v8';
 const PAGES = [
     './', './index.html', './login.html', './reset_password.html', './home.html', './libri.html',
     './miei_libri.html', './aggiungi_libro.html', './gruppi.html', './stanza_gruppo.html',
     './scheda.html', './attivita.html', './profilo.html',
 ];
 const FILES = [
-    './style.css', './supabaseClient.js', './ui.js', './pwa.js', './charts.js',
+    './style.css', './avatars.js', './supabaseClient.js', './ui.js', './pwa.js', './charts.js',
     './script.js', './script_libri_all.js', './script_miei_libri.js', './script_gruppi.js',
     './script_stanza_gruppo.js', './script_scheda.js', './script_attivita.js', './script_profilo.js',
     './script_login.js', './script_reset_password.js',
